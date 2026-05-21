@@ -1,0 +1,244 @@
+/* MissionOS - Stylesheet Tático e Dopaminérgico */
+
+/* Importação de fonte moderna */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+/* Configurações Gerais e Tipografia */
+html, body, [data-testid="stAppViewContainer"] {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    background-color: #0B0C10 !important;
+    color: #C5C6C7 !important;
+}
+
+/* Esconder cabeçalho e menu padrão do Streamlit para parecer um app nativo */
+[data-testid="stHeader"] {
+    background-color: rgba(11, 12, 16, 0.8) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+/* Sidebar Customizada */
+[data-testid="stSidebar"] {
+    background-color: #12131C !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Cartões Estilo Glassmorphism (Contêineres e Formulários nativos do Streamlit com borda) */
+div[data-testid="stVerticalBlockBorderWrapper"], div[data-testid="stForm"] {
+    background: rgba(31, 40, 51, 0.45) !important;
+    border: 1px solid rgba(102, 252, 241, 0.15) !important;
+    border-radius: 16px !important;
+    padding: 24px !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    margin-bottom: 20px !important;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"]:hover, div[data-testid="stForm"]:hover {
+    border-color: rgba(102, 252, 241, 0.3) !important;
+    box-shadow: 0 12px 40px 0 rgba(102, 252, 241, 0.08) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Cartão específico para hábitos (foco em checklist mobile de toque fácil) */
+.habit-card {
+    background: rgba(22, 24, 35, 0.7) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 12px !important;
+    padding: 14px 18px !important;
+    margin-bottom: 10px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    transition: all 0.2s ease !important;
+}
+
+.habit-card.concluido {
+    border-color: rgba(6, 214, 160, 0.4) !important;
+    background: rgba(6, 214, 160, 0.08) !important;
+    box-shadow: 0 0 15px rgba(6, 214, 160, 0.05) !important;
+}
+
+/* Estilo do Timer Pomodoro */
+.pomodoro-container {
+    background: radial-gradient(circle, rgba(31,40,51,0.9) 0%, rgba(11,12,16,0.95) 100%) !important;
+    border: 2px solid rgba(255, 90, 95, 0.3) !important;
+    border-radius: 50% !important;
+    width: 280px !important;
+    height: 280px !important;
+    margin: 20px auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    box-shadow: 0 0 40px rgba(255, 90, 95, 0.15) !important;
+    transition: all 0.4s ease !important;
+}
+
+.pomodoro-container.active {
+    border-color: rgba(255, 90, 95, 0.8) !important;
+    box-shadow: 0 0 50px rgba(255, 90, 95, 0.3) !important;
+    animation: pulse 2s infinite !important;
+}
+
+.pomodoro-time {
+    font-size: 56px !important;
+    font-weight: 800 !important;
+    letter-spacing: -1px !important;
+    color: #FFFFFF !important;
+    margin: 0 !important;
+    font-family: monospace !important;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2) !important;
+}
+
+.pomodoro-label {
+    font-size: 14px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 2px !important;
+    color: #FF5A5F !important;
+    font-weight: 600 !important;
+    margin-top: 5px !important;
+}
+
+/* Badges e Tags de Nível (Dopamina) */
+.badge-ranking {
+    padding: 6px 14px !important;
+    border-radius: 20px !important;
+    font-weight: 800 !important;
+    font-size: 13px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    display: inline-block !important;
+}
+
+.badge-sobrevivencia {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: #A0A0A0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.badge-soldado {
+    background-color: rgba(142, 154, 175, 0.15) !important;
+    color: #8E9AAF !important;
+    border: 1px solid rgba(142, 154, 175, 0.3) !important;
+}
+
+.badge-operador {
+    background-color: rgba(102, 252, 241, 0.1) !important;
+    color: #66FCF1 !important;
+    border: 1px solid rgba(102, 252, 241, 0.3) !important;
+}
+
+.badge-elite {
+    background-color: rgba(131, 56, 236, 0.15) !important;
+    color: #9D4EDD !important;
+    border: 1px solid rgba(131, 56, 236, 0.4) !important;
+}
+
+.badge-brutal {
+    background-color: rgba(255, 90, 95, 0.15) !important;
+    color: #FF5A5F !important;
+    border: 1px solid rgba(255, 90, 95, 0.5) !important;
+    box-shadow: 0 0 15px rgba(255, 90, 95, 0.2) !important;
+    animation: blink 1.5s infinite alternate !important;
+}
+
+/* Títulos Operacionais */
+.header-titulo {
+    background: linear-gradient(45deg, #66FCF1, #8338EC) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    font-weight: 800 !important;
+    font-size: 38px !important;
+    margin-bottom: 5px !important;
+}
+
+.sub-titulo {
+    color: #8E9AAF !important;
+    font-size: 14px !important;
+    margin-top: 0 !important;
+    margin-bottom: 25px !important;
+}
+
+/* Animações e Keyframes */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 40px rgba(255, 90, 95, 0.15);
+    }
+    50% {
+        transform: scale(1.02);
+        box-shadow: 0 0 60px rgba(255, 90, 95, 0.35);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 40px rgba(255, 90, 95, 0.15);
+    }
+}
+
+@keyframes blink {
+    from {
+        box-shadow: 0 0 15px rgba(255, 90, 95, 0.2);
+    }
+    to {
+        box-shadow: 0 0 25px rgba(255, 90, 95, 0.45), 0 0 10px rgba(255, 90, 95, 0.2) inset;
+    }
+}
+
+/* Modificações em inputs do Streamlit para manter estética escura */
+.stTextInput>div>div>input, .stSelectbox>div>div>div {
+    background-color: rgba(31, 40, 51, 0.6) !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(102, 252, 241, 0.2) !important;
+    border-radius: 8px !important;
+}
+
+.stTextInput>div>div>input:focus {
+    border-color: #66FCF1 !important;
+    box-shadow: 0 0 8px rgba(102, 252, 241, 0.4) !important;
+}
+
+/* Cartões para as Métricas Operacionais */
+.metric-card {
+    background: rgba(22, 24, 35, 0.6) !important;
+    border: 1px solid rgba(102, 252, 241, 0.1) !important;
+    border-radius: 12px !important;
+    padding: 14px 10px !important;
+    margin-bottom: 12px !important;
+    text-align: center !important;
+    transition: all 0.25s ease !important;
+}
+
+.metric-card:hover {
+    border-color: rgba(102, 252, 241, 0.35) !important;
+    background: rgba(31, 40, 51, 0.8) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(102, 252, 241, 0.08) !important;
+}
+
+.metric-label {
+    font-size: 11px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.75px !important;
+    color: #8E9AAF !important;
+    margin-bottom: 6px !important;
+    font-weight: 600 !important;
+}
+
+.metric-value {
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    color: #66FCF1 !important;
+    margin-bottom: 6px !important;
+    text-shadow: 0 0 8px rgba(102, 252, 241, 0.2) !important;
+}
+
+.metric-target {
+    font-size: 10px !important;
+    color: #8338EC !important;
+    font-weight: bold !important;
+    letter-spacing: 0.5px !important;
+    text-transform: uppercase !important;
+}
+
