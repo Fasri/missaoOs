@@ -1,7 +1,7 @@
 /* MissionOS - Stylesheet Tático e Dopaminérgico */
 
-/* Importação de fonte moderna */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+/* Importação de fontes modernas */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Orbitron:wght@700;800&display=swap');
 
 /* Configurações Gerais e Tipografia */
 html, body, [data-testid="stAppViewContainer"] {
@@ -26,7 +26,7 @@ html, body, [data-testid="stAppViewContainer"] {
 div[data-testid="stVerticalBlockBorderWrapper"], div[data-testid="stForm"] {
     background: rgba(31, 40, 51, 0.45) !important;
     border: 1px solid rgba(102, 252, 241, 0.15) !important;
-    border-radius: 16px !important;
+    border-radius: 2px !important;
     padding: 24px !important;
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37) !important;
     backdrop-filter: blur(8px) !important;
@@ -38,14 +38,38 @@ div[data-testid="stVerticalBlockBorderWrapper"], div[data-testid="stForm"] {
 div[data-testid="stVerticalBlockBorderWrapper"]:hover, div[data-testid="stForm"]:hover {
     border-color: rgba(102, 252, 241, 0.3) !important;
     box-shadow: 0 12px 40px 0 rgba(102, 252, 241, 0.08) !important;
-    transform: translateY(-2px) !important;
+}
+
+/* --- CORREÇÃO DE ANINHAMENTO E ALINHAMENTO DE COLUNAS --- */
+
+/* Resetar estilos de cartão glassmorphic em wrappers e colunas internas aninhadas */
+div[data-testid="stVerticalBlockBorderWrapper"] div[data-testid="stVerticalBlockBorderWrapper"],
+div[data-testid="stVerticalBlockBorderWrapper"] div[data-testid="stForm"] {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Evitar que blocos verticais internos de colunas herdem paddings e margens de cartões */
+div[data-testid="column"] div[data-testid="stVerticalBlock"] {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Centralizar verticalmente os elementos de colunas (linhas) dentro de containers */
+div[data-testid="stVerticalBlockBorderWrapper"] div[data-testid="stHorizontalBlock"] {
+    align-items: center !important;
 }
 
 /* Cartão específico para hábitos (foco em checklist mobile de toque fácil) */
 .habit-card {
     background: rgba(22, 24, 35, 0.7) !important;
     border: 1px solid rgba(255, 255, 255, 0.06) !important;
-    border-radius: 12px !important;
+    border-radius: 2px !important;
     padding: 14px 18px !important;
     margin-bottom: 10px !important;
     display: flex !important;
@@ -54,57 +78,353 @@ div[data-testid="stVerticalBlockBorderWrapper"]:hover, div[data-testid="stForm"]
     transition: all 0.2s ease !important;
 }
 
-.habit-card.concluido {
-    border-color: rgba(6, 214, 160, 0.4) !important;
-    background: rgba(6, 214, 160, 0.08) !important;
-    box-shadow: 0 0 15px rgba(6, 214, 160, 0.05) !important;
+/* Estilização dos seletores de navegação na Sidebar do Streamlit */
+[data-testid="stSidebar"] .stRadio > div {
+    background: transparent !important;
+    padding: 0 !important;
 }
 
-/* Estilo do Timer Pomodoro */
-.pomodoro-container {
-    background: radial-gradient(circle, rgba(31,40,51,0.9) 0%, rgba(11,12,16,0.95) 100%) !important;
-    border: 2px solid rgba(255, 90, 95, 0.3) !important;
-    border-radius: 50% !important;
-    width: 280px !important;
-    height: 280px !important;
-    margin: 20px auto !important;
+[data-testid="stSidebar"] .stRadio label {
+    background-color: rgba(31, 40, 51, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.04) !important;
+    border-radius: 2px !important;
+    padding: 10px 14px !important;
+    margin-bottom: 8px !important;
+    color: #8E9AAF !important;
+    font-weight: 600 !important;
+    display: block !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+[data-testid="stSidebar"] .stRadio label:hover {
+    border-color: rgba(102, 252, 241, 0.3) !important;
+    background-color: rgba(102, 252, 241, 0.04) !important;
+    color: #66FCF1 !important;
+}
+
+/* Rádio-botão ativo selecionado */
+[data-testid="stSidebar"] .stRadio div[data-checked="true"] label {
+    border-color: rgba(102, 252, 241, 0.7) !important;
+    background-color: rgba(102, 252, 241, 0.08) !important;
+    color: #66FCF1 !important;
+    box-shadow: 0 0 10px rgba(102, 252, 241, 0.08) !important;
+}
+
+/* CUBO POMODORO DE GRAVIDADE SKEUOMÓRFICO PREMIUM */
+.pomodoro-cube-container {
+    width: 100% !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: center !important;
     align-items: center !important;
-    box-shadow: 0 0 40px rgba(255, 90, 95, 0.15) !important;
-    transition: all 0.4s ease !important;
+    justify-content: center !important;
+    padding: 10px 0 !important;
+    box-sizing: border-box !important;
 }
 
-.pomodoro-container.active {
-    border-color: rgba(255, 90, 95, 0.8) !important;
-    box-shadow: 0 0 50px rgba(255, 90, 95, 0.3) !important;
-    animation: pulse 2s infinite !important;
+#pomodoro-physical-cube {
+    width: 270px !important;
+    height: 270px !important;
+    background: linear-gradient(135deg, #2b2d35 0%, #15161a 100%) !important;
+    border-radius: 46px !important;
+    position: relative !important;
+    box-shadow: 
+        inset 0 3px 6px rgba(255, 255, 255, 0.12),
+        inset 0 -5px 12px rgba(0, 0, 0, 0.7),
+        0 15px 35px rgba(0, 0, 0, 0.6) !important;
+    border-top: 1.5px solid rgba(255, 255, 255, 0.1) !important;
+    border-left: 1.5px solid rgba(255, 255, 255, 0.07) !important;
+    border-bottom: 2.5px solid rgba(0, 0, 0, 0.8) !important;
+    border-right: 2.5px solid rgba(0, 0, 0, 0.6) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 15px auto 5px auto !important;
+    box-sizing: border-box !important;
 }
 
-.pomodoro-time {
-    font-size: 56px !important;
-    font-weight: 800 !important;
-    letter-spacing: -1px !important;
-    color: #FFFFFF !important;
-    margin: 0 !important;
-    font-family: monospace !important;
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2) !important;
-}
-
-.pomodoro-label {
+/* Marcações de Minutos das Faces em Perspectiva */
+.cube-top-label {
+    position: absolute !important;
+    top: 14px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
     font-size: 14px !important;
+    font-weight: 800 !important;
+    color: #4e5058 !important;
+    letter-spacing: 1.5px !important;
+    font-family: 'Outfit', sans-serif !important;
+    pointer-events: none !important;
     text-transform: uppercase !important;
-    letter-spacing: 2px !important;
-    color: #FF5A5F !important;
-    font-weight: 600 !important;
-    margin-top: 5px !important;
+    opacity: 0.7 !important;
 }
 
-/* Badges e Tags de Nível (Dopamina) */
+.cube-right-label {
+    position: absolute !important;
+    right: 14px !important;
+    top: 50% !important;
+    transform: translateY(-50%) rotate(90deg) !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    color: #4e5058 !important;
+    letter-spacing: 1.5px !important;
+    font-family: 'Outfit', sans-serif !important;
+    pointer-events: none !important;
+    text-transform: uppercase !important;
+    opacity: 0.7 !important;
+}
+
+/* Visor Redondo LCD */
+#pomodoro-round-display {
+    width: 196px !important;
+    height: 196px !important;
+    border-radius: 50% !important;
+    background: #060608 !important;
+    border: 7px solid #141518 !important;
+    box-shadow: 
+        inset 0 6px 14px rgba(0, 0, 0, 0.95),
+        0 1px 2px rgba(255, 255, 255, 0.05) !important;
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Reflexo de Vidro LCD */
+.display-glass-glare {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 55%) !important;
+    pointer-events: none !important;
+    z-index: 5 !important;
+}
+
+/* Grade de LEDs Radiais (Ticks) */
+#hud-ticks-container {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    border-radius: 50% !important;
+    pointer-events: none !important;
+}
+
+.hud-tick {
+    position: absolute !important;
+    width: 2px !important;
+    height: 6px !important;
+    background-color: #121316 !important; /* LED Apagado */
+    left: 50% !important;
+    top: 50% !important;
+    transform-origin: 50% 50% !important;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+/* Ticks Acesos */
+.hud-tick.active-foco {
+    background-color: #FF9F1C !important; /* Laranja vibrante no Foco */
+    box-shadow: 0 0 6px rgba(255, 159, 28, 0.8) !important;
+}
+
+.hud-tick.active-pausa {
+    background-color: #06D6A0 !important; /* Verde vibrante na Pausa */
+    box-shadow: 0 0 6px rgba(6, 214, 160, 0.8) !important;
+}
+
+/* Painel de Conteúdo Interno */
+.display-content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 2 !important;
+    margin-top: 10px !important;
+}
+
+/* Meta Topo (Bateria e Som) */
+.display-top-meta {
+    display: flex !important;
+    justify-content: space-between !important;
+    width: 80px !important;
+    height: 18px !important;
+    margin-bottom: 8px !important;
+    align-items: center !important;
+}
+
+/* Ícone de Bateria CSS */
+.battery-icon {
+    display: flex !important;
+    align-items: center !important;
+    position: relative !important;
+    width: 20px !important;
+    height: 10px !important;
+    opacity: 0.85 !important;
+}
+
+.battery-body {
+    width: 17px !important;
+    height: 9px !important;
+    border: 1px solid #FFFFFF !important;
+    border-radius: 1.5px !important;
+    padding: 0.5px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.battery-charge {
+    width: 100% !important;
+    height: 100% !important;
+    background-color: #FF9F1C !important; /* Laranja da bateria */
+    border-radius: 0.75px !important;
+}
+
+.battery-tip {
+    width: 2px !important;
+    height: 4px !important;
+    background-color: #FFFFFF !important;
+    border-radius: 0 0.75px 0.75px 0 !important;
+    margin-left: 0.5px !important;
+}
+
+.battery-lightning {
+    position: absolute !important;
+    font-size: 8px !important;
+    color: #FFFFFF !important;
+    left: 4px !important;
+    top: -1px !important;
+    text-shadow: 0 0 2px #000000 !important;
+}
+
+/* Ícone de Som Clicável */
+.sound-icon {
+    color: rgba(255, 255, 255, 0.4) !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: color 0.2s ease, transform 0.1s ease !important;
+}
+
+.sound-icon:hover {
+    color: #FFFFFF !important;
+    transform: scale(1.1) !important;
+}
+
+.sound-icon.active {
+    color: #FF9F1C !important; /* Som ativo */
+    text-shadow: 0 0 4px rgba(255, 159, 28, 0.5) !important;
+}
+
+/* Números Digitais 7 Segmentos */
+.digital-time-display {
+    font-size: 38px !important;
+    font-weight: 800 !important;
+    font-family: 'Orbitron', monospace !important;
+    color: #FFFFFF !important;
+    letter-spacing: 3px !important;
+    margin: 2px 0 !important;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3) !important;
+    text-align: center !important;
+}
+
+/* Sub-labels do Display LCD */
+.digital-label {
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px !important;
+    color: #FF9F1C !important;
+    text-transform: uppercase !important;
+    margin-top: 4px !important;
+    margin-bottom: 1px !important;
+    font-family: 'Outfit', sans-serif !important;
+    text-align: center !important;
+}
+
+.digital-cycle {
+    font-size: 8px !important;
+    font-weight: 600 !important;
+    color: #8E9AAF !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+    font-family: 'Outfit', sans-serif !important;
+    text-align: center !important;
+}
+
+/* Sombra Projetada do Cubo na Mesa */
+.cube-shadow {
+    width: 220px !important;
+    height: 12px !important;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 70%) !important;
+    margin: 2px auto 18px auto !important;
+    filter: blur(3px) !important;
+    border-radius: 50% !important;
+    pointer-events: none !important;
+}
+
+/* Painel de Controles e Botões */
+.control-panel {
+    display: flex !important;
+    justify-content: center !important;
+    margin-top: 5px !important;
+    gap: 12px !important;
+}
+
+.cube-btn-primary {
+    background: linear-gradient(135deg, #FF9F1C 0%, #FF5A5F 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    padding: 10px 24px !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.5px !important;
+    border-radius: 2px !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+    transition: all 0.2s ease !important;
+    font-family: 'Outfit', sans-serif !important;
+    text-transform: uppercase !important;
+}
+
+.cube-btn-primary:hover {
+    filter: brightness(1.1) !important;
+    box-shadow: 0 4px 16px rgba(255, 159, 28, 0.3) !important;
+    transform: translateY(-1px) !important;
+}
+
+.cube-btn-secondary {
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: #8E9AAF !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 9px 20px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.5px !important;
+    border-radius: 2px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    font-family: 'Outfit', sans-serif !important;
+    text-transform: uppercase !important;
+}
+
+.cube-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #FFFFFF !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Badges e Tags de Nível (Dopamina) com cantos vivos */
 .badge-ranking {
     padding: 6px 14px !important;
-    border-radius: 20px !important;
+    border-radius: 2px !important;
     font-weight: 800 !important;
     font-size: 13px !important;
     text-transform: uppercase !important;
@@ -131,9 +451,9 @@ div[data-testid="stVerticalBlockBorderWrapper"]:hover, div[data-testid="stForm"]
 }
 
 .badge-elite {
-    background-color: rgba(131, 56, 236, 0.15) !important;
-    color: #9D4EDD !important;
-    border: 1px solid rgba(131, 56, 236, 0.4) !important;
+    background-color: rgba(255, 159, 28, 0.15) !important;
+    color: #FF9F1C !important;
+    border: 1px solid rgba(255, 159, 28, 0.4) !important;
 }
 
 .badge-brutal {
@@ -146,7 +466,7 @@ div[data-testid="stVerticalBlockBorderWrapper"]:hover, div[data-testid="stForm"]
 
 /* Títulos Operacionais */
 .header-titulo {
-    background: linear-gradient(45deg, #66FCF1, #8338EC) !important;
+    background: linear-gradient(45deg, #66FCF1, #FF9F1C) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     font-weight: 800 !important;
@@ -186,12 +506,12 @@ div[data-testid="stVerticalBlockBorderWrapper"]:hover, div[data-testid="stForm"]
     }
 }
 
-/* Modificações em inputs do Streamlit para manter estética escura */
+/* Modificações em inputs do Streamlit para manter estética escura brutalista */
 .stTextInput>div>div>input, .stSelectbox>div>div>div {
-    background-color: rgba(31, 40, 51, 0.6) !important;
+    background-color: rgba(20, 26, 35, 0.8) !important;
     color: #FFFFFF !important;
     border: 1px solid rgba(102, 252, 241, 0.2) !important;
-    border-radius: 8px !important;
+    border-radius: 2px !important;
 }
 
 .stTextInput>div>div>input:focus {
@@ -203,7 +523,7 @@ div[data-testid="stVerticalBlockBorderWrapper"]:hover, div[data-testid="stForm"]
 .metric-card {
     background: rgba(22, 24, 35, 0.6) !important;
     border: 1px solid rgba(102, 252, 241, 0.1) !important;
-    border-radius: 12px !important;
+    border-radius: 2px !important;
     padding: 14px 10px !important;
     margin-bottom: 12px !important;
     text-align: center !important;
@@ -236,9 +556,140 @@ div[data-testid="stVerticalBlockBorderWrapper"]:hover, div[data-testid="stForm"]
 
 .metric-target {
     font-size: 10px !important;
-    color: #8338EC !important;
+    color: #FF9F1C !important;
     font-weight: bold !important;
     letter-spacing: 0.5px !important;
     text-transform: uppercase !important;
+}
+
+/* Classe para a data operacional no cabeçalho */
+.header-date {
+    text-align: right !important;
+    color: #8E9AAF !important;
+    font-weight: 600 !important;
+    padding-top: 15px !important;
+    font-size: 14px !important;
+}
+
+/* Regras de Responsividade (Mobile & Tablet) */
+@media (max-width: 1024px) {
+    .header-titulo {
+        font-size: 32px !important;
+    }
+    .metric-value {
+        font-size: 20px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Centralização de títulos no cabeçalho empilhado */
+    .header-titulo {
+        font-size: 28px !important;
+        text-align: center !important;
+    }
+    
+    .sub-titulo {
+        font-size: 11px !important;
+        text-align: center !important;
+        margin-bottom: 15px !important;
+    }
+    
+    .header-date {
+        text-align: center !important;
+        padding-top: 0px !important;
+        margin-bottom: 20px !important;
+    }
+    
+    /* Ajuste de padding dos contêineres/formulários para dar mais espaço no mobile */
+    div[data-testid="stVerticalBlockBorderWrapper"], div[data-testid="stForm"] {
+        padding: 16px !important;
+        margin-bottom: 12px !important;
+    }
+    
+    /* Ajuste de grid e fontes para cartões de métricas operacionais */
+    .metric-card {
+        padding: 10px 6px !important;
+        margin-bottom: 8px !important;
+    }
+    
+    .metric-value {
+        font-size: 16px !important;
+    }
+    
+    .metric-label {
+        font-size: 9px !important;
+        letter-spacing: 0.5px !important;
+    }
+    
+    .metric-target {
+        font-size: 8px !important;
+    }
+}
+
+/* Grids Responsivos para evitar quebras em st.columns */
+.metrics-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+}
+
+.dopamine-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)) !important;
+    gap: 10px !important;
+    margin-top: 15px !important;
+    width: 100% !important;
+}
+
+.dopamine-card {
+    background: rgba(22, 24, 35, 0.5) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 2px !important;
+    padding: 12px 8px !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+.dopamine-card:hover {
+    border-color: rgba(102, 252, 241, 0.25) !important;
+    background: rgba(31, 40, 51, 0.7) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 15px rgba(102, 252, 241, 0.05) !important;
+}
+
+.dopamine-card.active {
+    background: rgba(102, 252, 241, 0.08) !important;
+    border-color: rgba(102, 252, 241, 0.3) !important;
+    box-shadow: 0 0 15px rgba(102, 252, 241, 0.1) !important;
+}
+
+.dopamine-icon {
+    font-size: 20px !important;
+    margin-bottom: 6px !important;
+}
+
+.dopamine-label {
+    font-size: 10px !important;
+    color: #8E9AAF !important;
+    text-transform: uppercase !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px !important;
+}
+
+.dopamine-value {
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: #FFFFFF !important;
+    margin-top: 4px !important;
+}
+
+.dopamine-card.active .dopamine-value {
+    color: #66FCF1 !important;
+    text-shadow: 0 0 8px rgba(102, 252, 241, 0.3) !important;
 }
 
